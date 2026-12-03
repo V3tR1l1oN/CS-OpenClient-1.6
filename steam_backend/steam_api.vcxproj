@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <ProjectGuid>{8F3C1A2B-4D5E-4F60-9A7B-1C2D3E4F5061}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>steam_api</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$([MSBuild]::NormalizeDirectory('$(ProjectDir)', '..', 'bin', '$(Platform)', '$(Configuration)'))</OutDir>
+    <IntDir>$([MSBuild]::NormalizeDirectory('$(ProjectDir)', '..', 'bin', 'obj', '$(ProjectName)', '$(Platform)', '$(Configuration)'))</IntDir>
+    <TargetName>steam_api</TargetName>
+    <GameRoot>$([MSBuild]::NormalizeDirectory('$(ProjectDir)', '..'))</GameRoot>
+    <PublicLibDir Condition="'$(Platform)'=='x64'">$(GameRoot)lib\x64\public\</PublicLibDir>
+    <TargetExt>.dll</TargetExt>
+    <LinkIncremental>false</LinkIncremental>
+    <GenerateManifest>false</GenerateManifest>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)include;$(ProjectDir)..\external\steamworks;$(ProjectDir)..\external\installed\x64-windows-static-md\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;_USRDLL;WIN32_LEAN_AND_MEAN;NOMINMAX;NDEBUG;_STEAM_BACKEND;STEAM_BACKEND_EXPORTS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ProgramDataBaseFileName>$(IntDir)steam_api-compile.pdb</ProgramDataBaseFileName>
+      <SDLCheck>false</SDLCheck>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>$(ProjectDir)..\external\installed\x64-windows-static-md\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>advapi32.lib;ws2_32.lib;libpng16.lib;libzs.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <TargetMachine Condition="'$(Platform)'=='Win32'">MachineX86</TargetMachine>
+      <TargetMachine Condition="'$(Platform)'=='x64'">MachineX64</TargetMachine>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ProgramDatabaseFile>$(IntDir)steam_api.pdb</ProgramDatabaseFile>
+      <ImportLibrary>$(IntDir)steam_api.lib</ImportLibrary>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\offline_identity.cpp" />
+    <ClCompile Include="src\offline_friends.cpp" />
+    <ClCompile Include="src\offline_avatars.cpp" />
+    <ClCompile Include="src\offline_interfaces.gen.cpp" />
+    <ClCompile Include="src\offline_provider.cpp" />
+    <ClCompile Include="src\offline_extra_interfaces.cpp" />
+    <ClCompile Include="src\offline_matchmaking.cpp" />
+    <ClCompile Include="src\offline_gameserver.cpp" />
+    <ClCompile Include="src\offline_http.cpp" />
+    <ClCompile Include="src\backend_manager.cpp" />
+    <ClCompile Include="src\real_provider.cpp" />
+    <ClCompile Include="src\exports.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\steam_backend.h" />
+    <ClInclude Include="include\offline_identity.h" />
+    <ClInclude Include="src\backend_internal.h" />
+    <ClInclude Include="src\offline_interfaces.gen.h" />
+    <ClInclude Include="src\offline_extra_interfaces.h" />
+    <ClInclude Include="src\offline_matchmaking.h" />
+    <ClInclude Include="src\offline_gameserver.h" />
+    <ClInclude Include="src\offline_http.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="PublishX64ImportLibrary" AfterTargets="Link" Condition="'$(Platform)'=='x64'">
+    <MakeDir Directories="$(PublicLibDir)" />
+    <Copy SourceFiles="$(IntDir)steam_api.lib" DestinationFolder="$(PublicLibDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

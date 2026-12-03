@@ -1,0 +1,16 @@
+# Build
+build/
+out/
+*.obj
+*.o
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.log
+*.tlog
+*.idb
+.vs/
+# DLL (keep source only, uncomment to ignore binary)
+# FileSystem_Stdio.dll
+# FileSystem_Stdio.pdb

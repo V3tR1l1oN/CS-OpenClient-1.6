@@ -1,0 +1,47 @@
+# Build artifacts
+bin/
+dist/
+filesystem_recon/build/
+filesystem_recon/build*/
+lib/x64/
+vcpkg_installed/
+external/vcpkg/
+external/installed/
+external/steam_api-dll/
+
+# Compiled/generated files
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.tlog
+*.idb
+*.VC.db
+.vs/
+__pycache__/
+*.pyc
+
+# Runtime logs and local user data
+*.log
+*.dmp
+cs16-perf-*.csv
+qconsole.log
+debug.log
+steam_backend.log
+steam_api_diag.log
+config.cfg
+userconfig.cfg
+sound_quality.txt
+cs16_steam_mode.txt
+cs16_friends.ini
+cs16_avatars.ini
+custom.hpk
+custom.hp2
+voice_ban.dt
+motd_temp.html
+serverbrowser_servers.txt
+*.part
+*.tmp
+*.bak
+*.bak-*
+*.original_backup

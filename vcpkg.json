@@ -1,0 +1,23 @@
+{
+  "name": "cs16-sdk-10210",
+  "version": "1.0.0",
+  "builtin-baseline": "e6d62cc9ce8f8d9687df14521118f2ec3c10ee6a",
+  "dependencies": [
+    "sdl2",
+    "freetype",
+    "expat",
+    "libpng",
+    "zlib",
+    {
+      "name": "bzip2",
+      "default-features": false
+    },
+    "brotli",
+    "libvorbis",
+    "libvpx",
+    "libwebm",
+    "mpg123",
+    "speex",
+    "opus"
+  ]
+}

@@ -1,0 +1,4 @@
+LIBRARY particleman
+EXPORTS
+    ?SUB_CallUseToggle@CBaseEntity@@QEAAXXZ @1
+    CreateInterface @2

@@ -1,0 +1,3 @@
+// List of bot profile databases to load (BotProfileManager::Init).
+// Loaded instead of the single fallback "BotProfile.db".
+BotProfile.db

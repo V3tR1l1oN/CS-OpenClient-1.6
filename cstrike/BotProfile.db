@@ -1,0 +1,157 @@
+// Standard Counter-Strike bot profiles (improved set).
+//
+// Stock Counter-Strike bot (CCSBot/CCSBotManager) reads this database.
+// Format reference: BotProfileManager::Init() in
+// cstrike/game_shared/bot/bot_profile.cpp
+//
+// "Default"      = baseline inherited by every profile
+// "Template X"   = reusable base; a normal profile references one or more
+//                  templates (names separated by '+'), then its own name:
+//                      "Standard+Sniper" "Name"
+// Difficulty     = EASY+NORMAL+HARD+EXPERT flags; a profile is only
+//                  eligible if it includes the active bot_difficulty.
+// Skill/Aggression/Teamwork = 0..100.  WeaponPreference = CS weapon
+// aliases in priority order.  Team = any | T | CT.
+
+Default
+Skill = 50
+Aggression = 50
+Teamwork = 50
+Cost = 0
+Skin = 0
+VoicePitch = 100
+ReactionTime = 0.30
+AttackDelay = 0.0
+Difficulty = EASY+NORMAL+HARD+EXPERT
+End
+
+// --------------------------------------------------------------------------
+// Templates
+// --------------------------------------------------------------------------
+
+Template "Standard"
+End
+
+Template "Rusher"
+Aggression = 75
+Teamwork = 45
+ReactionTime = 0.22
+AttackDelay = 0.0
+End
+
+Template "Support"
+Aggression = 35
+Teamwork = 85
+ReactionTime = 0.32
+AttackDelay = 0.05
+End
+
+Template "Sniper"
+Aggression = 45
+Teamwork = 60
+WeaponPreference = awp
+WeaponPreference = scout
+ReactionTime = 0.28
+AttackDelay = 0.10
+End
+
+// --------------------------------------------------------------------------
+// Standard bots (usable on any team unless Team says otherwise)
+// --------------------------------------------------------------------------
+
+"Standard" "Gordon"
+Skill = 50
+Aggression = 50
+Teamwork = 50
+WeaponPreference = m4a1
+WeaponPreference = ak47
+WeaponPreference = usp
+End
+
+"Standard" "Adrian"
+Skill = 55
+Aggression = 55
+Teamwork = 60
+VoicePitch = 95
+WeaponPreference = ak47
+WeaponPreference = m4a1
+End
+
+"Standard" "Shephard"
+Skill = 60
+Aggression = 45
+Teamwork = 65
+VoicePitch = 100
+WeaponPreference = m4a1
+WeaponPreference = usp
+End
+
+"Standard" "Barney"
+Skill = 50
+Aggression = 60
+Teamwork = 55
+VoicePitch = 90
+WeaponPreference = usp
+WeaponPreference = m4a1
+End
+
+"Standard" "Rosenberg"
+Skill = 45
+Aggression = 35
+Teamwork = 60
+VoicePitch = 105
+WeaponPreference = tmp
+WeaponPreference = usp
+End
+
+// Fast, aggressive bots
+"Standard+Rusher" "Recon"
+Skill = 55
+WeaponPreference = tmp
+WeaponPreference = mac10
+WeaponPreference = glock
+VoicePitch = 110
+End
+
+"Standard+Rusher" "KnifeEdge"
+Skill = 50
+WeaponPreference = knife
+End
+
+// Team-playing support bots
+"Standard+Support" "Medic"
+Skill = 55
+WeaponPreference = m4a1
+WeaponPreference = usp
+VoicePitch = 95
+End
+
+"Standard+Support" "Anchor"
+Skill = 55
+WeaponPreference = xm1014
+WeaponPreference = m3
+End
+
+// Sniper
+"Standard+Sniper" "Sniper"
+Skill = 60
+VoicePitch = 90
+End
+
+// --------------------------------------------------------------------------
+// Team-specific variants
+// --------------------------------------------------------------------------
+
+"Standard" "Terrorist"
+Team = T
+Skin = 1
+WeaponPreference = ak47
+WeaponPreference = glock
+End
+
+"Standard" "CounterTerrorist"
+Team = CT
+Skin = 1
+WeaponPreference = m4a1
+WeaponPreference = usp
+End

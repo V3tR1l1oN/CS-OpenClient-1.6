@@ -1,0 +1,260 @@
+Package: vcpkg-cmake-config
+Version: 2026-07-21
+Architecture: x64-windows
+Multi-Arch: same
+Abi: aef9bab96b39217900f8373c6d8e5d9a92c15273fa289f2220c438edb56ae64d
+Status: install ok installed
+
+Package: vcpkg-cmake
+Version: 2026-11-09
+Architecture: x64-windows
+Multi-Arch: same
+Abi: cc8e358a03ac69050579c4021432c7ca637be6c677cb0431fcdc0781292e114b
+Status: install ok installed
+
+Package: brotli
+Version: 1.2.1
+Depends: vcpkg-cmake:x64-windows, vcpkg-cmake-config:x64-windows
+Architecture: x64-windows-static-md
+Multi-Arch: same
+Abi: 914acc69efa36a741fc152e24109a289cc706e753dc766f91c3c4406feb79b68
+Description: a generic-purpose lossless compression algorithm that compresses data using a combination of a modern variant of the LZ77 algorithm, Huffman coding and 2nd order context modeling.
+Status: install ok installed
+
+Package: bzip2
+Version: 1.0.8
+Port-Version: 6
+Depends: vcpkg-cmake:x64-windows
+Architecture: x64-windows-static-md
+Multi-Arch: same
+Abi: 438cc365b0dddb2b6abfac88ac57eefb2c12596ff34c746330b8f8b441ae64d8
+Description: bzip2 is a freely available, patent free, high-quality data compressor. It typically compresses files to within 10% to 15% of the best available techniques (the PPM family of statistical compressors), whilst being around twice as fast at compression and six times faster at decompression.
+Default-Features: tool
+Status: install ok installed
+
+Package: bzip2
+Feature: tool
+Architecture: x64-windows-static-md
+Multi-Arch: same
+Description: Builds bzip2 executable
+Status: install ok installed
+
+Package: expat
+Version: 2.11.0
+Depends: vcpkg-cmake:x64-windows, vcpkg-cmake-config:x64-windows
+Architecture: x64-windows-static-md
+Multi-Arch: same
+Abi: e93b7338125022273ae2752687f0841dde196c9e056bad64496cecb80fa589cc
+Description: XML parser library written in C
+Status: install ok installed
+
+Package: zlib
+Version: 1.4
+Depends: vcpkg-cmake:x64-windows, vcpkg-cmake-config:x64-windows
+Architecture: x64-windows-static-md
+Multi-Arch: same
+Abi: 926dd408184e42eebec3e92e67ff65fd618523187f2a74ff184982ec34ad4a0c
+Description: A compression library
+Status: install ok installed
+
+Package: libpng
+Version: 1.6.59
+Port-Version: 1
+Depends: vcpkg-cmake:x64-windows, vcpkg-cmake-config:x64-windows, zlib
+Architecture: x64-windows-static-md
+Multi-Arch: same
+Abi: 17c41fb2bee26a47e39c79a45f729afd0449caaa905a0fde7e7ea6e700d865a7
+Description: libpng is a library implementing an interface for reading and writing PNG (Portable Network Graphics) format files
+Status: install ok installed
+
+Package: freetype
+Version: 2.15.0
+Depends: vcpkg-cmake:x64-windows, vcpkg-cmake-config:x64-windows
+Architecture: x64-windows-static-md
+Multi-Arch: same
+Abi: 3b498a1d6c34ea4c526693147777d476a4e24e11cf66bd3517466d77369cdff6
+Description: A library to render fonts.
+Default-Features: brotli, bzip2, png, zlib
+Status: install ok installed
+
+Package: freetype
+Feature: brotli
+Depends: brotli
+Architecture: x64-windows-static-md
+Multi-Arch: same
+Description: Support decompression of WOFF2 streams
+Status: install ok installed
+
+Package: freetype
+Feature: bzip2
+Depends: bzip2
+Architecture: x64-windows-static-md
+Multi-Arch: same
+Description: Support bzip2 compressed fonts.
+Status: install ok installed
+
+Package: freetype
+Feature: png
+Depends: libpng
+Architecture: x64-windows-static-md
+Multi-Arch: same
+Description: Support PNG compressed OpenType embedded bitmaps.
+Status: install ok installed
+
+Package: freetype
+Feature: zlib
+Depends: zlib
+Architecture: x64-windows-static-md
+Multi-Arch: same
+Description: Use zlib instead of internal library for DEFLATE
+Status: install ok installed
+
+Package: libogg
+Version: 1.3.6
+Port-Version: 1
+Depends: vcpkg-cmake:x64-windows, vcpkg-cmake-config:x64-windows
+Architecture: x64-windows-static-md
+Multi-Arch: same
+Abi: 4bd131e81b6c6db187d948b047f8e3f26c9f0202e7fd6ad5d16d223289b026dd
+Description: Ogg is a multimedia container format, and the native file and stream format for the Xiph.org multimedia codecs.
+Status: install ok installed
+
+Package: libvorbis
+Version: 1.3.7
+Port-Version: 4
+Depends: libogg, vcpkg-cmake:x64-windows, vcpkg-cmake-config:x64-windows
+Architecture: x64-windows-static-md
+Multi-Arch: same
+Abi: d00788d2f6c0a4347f58386c43c24d98c2f218f79ff5f66c2d3cd26b5b1287f2
+Description: Ogg Vorbis is a fully open, non-proprietary, patent-and-royalty-free, general-purpose compressed audio format
+Status: install ok installed
+
+Package: vcpkg-cmake-get-vars
+Version: 2025-05-29
+Depends: vcpkg-cmake
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 1789feb7ae5efd609ce836a7797f7b8b98feb87dd464fd1525d6979a5fe1b2aa
+Status: install ok installed
+
+Package: vcpkg-tool-meson
+Version: 1.12.1
+Port-Version: 2
+Depends: vcpkg-cmake-get-vars
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 446cdb80c53465fdec5b019f43db255090581989a75e9beba987c7cb9a4dae13
+Description: Meson build system
+Status: install ok installed
+
+Package: pkgconf
+Version: 3.0.3
+Port-Version: 1
+Depends: vcpkg-tool-meson
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 396d3a3daa0d49f96ae5ee793522f39190ff533708de9bd84c1ad389693b7b1e
+Description: pkgconf is a program which helps to configure compiler and linker flags for development libraries. It is similar to pkg-config from freedesktop.org.
+Status: install ok installed
+
+Package: vcpkg-pkgconfig-get-modules
+Version: 2024-04-03
+Depends: pkgconf
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 82781a11c33fca081937ebd6a3e212a2b5e932f45bb8d0a3f576f07b43b773db
+Status: install ok installed
+
+Package: vcpkg-msbuild
+Version: 2023-08-08
+Depends: vcpkg-cmake-get-vars, vcpkg-pkgconfig-get-modules
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 43768e4a666bae1075c559f4e4315c1c791e220bb53c3cfa9a2285a5b9dcdeaa
+Status: install ok installed
+
+Package: libvpx
+Version: 1.16.0
+Port-Version: 3
+Depends: vcpkg-cmake-get-vars:x64-windows, vcpkg-msbuild:x64-windows
+Architecture: x64-windows-static-md
+Multi-Arch: same
+Abi: 18c7f4509b78368874db7c5d013b4e02ba06254c1f41a785ca3e577d8ed6a1fd
+Description: The reference software implementation for the video coding formats VP8 and VP9.
+Status: install ok installed
+
+Package: libwebm
+Version: 1.0.0.32
+Depends: vcpkg-cmake:x64-windows, vcpkg-cmake-config:x64-windows
+Architecture: x64-windows-static-md
+Multi-Arch: same
+Abi: 65abe4f285545f8cdec0014733443e99e8e8140a175bafdce44266fea8623fd4
+Description: WebM File Parser
+Status: install ok installed
+
+Package: yasm
+Version: 1.3.0
+Port-Version: 8
+Depends: vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 42dd998a18ea06f08b3f438f9907bffa9f51791730e22e36c70adb82db05d5ac
+Description: Yasm is a complete rewrite of the NASM assembler under the new BSD License.
+Default-Features: tools
+Status: install ok installed
+
+Package: yasm
+Feature: tools
+Architecture: x64-windows
+Multi-Arch: same
+Description: Build yasm tools
+Status: install ok installed
+
+Package: mpg123
+Version: 1.33.7
+Port-Version: 1
+Depends: vcpkg-cmake:x64-windows, vcpkg-cmake-config:x64-windows, yasm:x64-windows
+Architecture: x64-windows-static-md
+Multi-Arch: same
+Abi: 362de3da53ec82445f826a12a923f5d1f66a82cb2e5b5da4f075534bbef9cf60
+Description: mpg123 is a real time MPEG 1.0/2.0/2.5 audio player/decoder for layers 1, 2 and 3 (MPEG 1.0 layer 3 also known as MP3).
+Status: install ok installed
+
+Package: opus
+Version: 1.6.1
+Depends: vcpkg-cmake:x64-windows, vcpkg-cmake-config:x64-windows
+Architecture: x64-windows-static-md
+Multi-Arch: same
+Abi: b846d7be08c4bc152c0164c383b47cc4c175a363b3ce4edd4bab7a3016c920c1
+Description: Totally open, royalty-free, highly versatile audio codec
+Status: install ok installed
+
+Package: sdl2
+Version: 2.32.10
+Port-Version: 1
+Depends: vcpkg-cmake:x64-windows, vcpkg-cmake-config:x64-windows
+Architecture: x64-windows-static-md
+Multi-Arch: same
+Abi: c1879a9a0df3581fb7c50c8341e539b772b9b25c503dce62ccaa784004aac8c3
+Description: Simple DirectMedia Layer is a cross-platform development library designed to provide low level access to audio, keyboard, mouse, joystick, and graphics hardware via OpenGL and Direct3D.
+Status: install ok installed
+
+Package: vcpkg-make
+Version: 2026-07-09
+Port-Version: 2
+Depends: vcpkg-cmake-get-vars
+Architecture: x64-windows
+Multi-Arch: same
+Abi: bf5725c00c77163694659f13e9d42e20e92e6eed3eae54846cfc1b74b1c3cba0
+Status: install ok installed
+
+Package: speex
+Version: 1.2.1
+Port-Version: 2
+Depends: vcpkg-make:x64-windows
+Architecture: x64-windows-static-md
+Multi-Arch: same
+Abi: ffd2573877cfd50615f1b15704cbad6bcffe5e0e4488aa73bff2a57af547ff28
+Description: Speex is an Open Source/Free Software patent-free audio compression format designed for speech.
+Status: install ok installed
+

@@ -1,0 +1,231 @@
+#pragma once
+
+#include "backend_legacy.h"
+
+#include <ia3dapi.h>
+
+class DalInfo;
+class DalBufferInfo;
+
+typedef struct a3d_platform_buffer_desc_s
+{
+	DWORD			dwSize;
+	DWORD			dwFlags;
+	DWORD			dwBufferBytes;
+	DWORD			dwReserved;
+	LPWAVEFORMATEX	lpwfxFormat;
+} a3d_platform_buffer_desc_t;
+
+class IA3dPlatformRenderBuffer : public IA3dDalBuffer
+{
+public:
+	virtual HRESULT STDMETHODCALLTYPE SetA3dSuperCtrl( void* pData, DWORD dwFlags ) = 0;
+	virtual HRESULT STDMETHODCALLTYPE GetAllocationStatus( DWORD dwValue ) = 0;
+	virtual HRESULT STDMETHODCALLTYPE GetWave( DWORD dwValue ) = 0;
+	virtual HRESULT STDMETHODCALLTYPE GetDriverInfo( DWORD dwFirst, DWORD dwSecond ) = 0;
+	virtual HRESULT STDMETHODCALLTYPE SetNewBuffer( DWORD dwFirst, DWORD dwSecond ) = 0;
+	virtual HRESULT STDMETHODCALLTYPE SetA3dDirectCtrl( DWORD dwFirst, DWORD dwSecond ) = 0;
+};
+
+class IA3dPlatformBufferControl : public IResManBuffer
+{
+public:
+	virtual HRESULT STDMETHODCALLTYPE GetStatusEx( DWORD dwValue ) = 0;
+	virtual HRESULT STDMETHODCALLTYPE GetPriority( LPDWORD pdwControl ) = 0;
+	virtual HRESULT STDMETHODCALLTYPE GetBufferState( LPDWORD pdwStatus ) = 0;
+	virtual HRESULT STDMETHODCALLTYPE SetPriority( DWORD dwFlags ) = 0;
+	virtual HRESULT STDMETHODCALLTYPE Mute() = 0;
+	virtual HRESULT STDMETHODCALLTYPE UnMute() = 0;
+};
+
+class ResManBuffer : public IDirectSoundBuffer,
+	public IA3dPlatformRenderBuffer, public IA3dPlatformBufferControl
+{
+public:
+	HRESULT STDMETHODCALLTYPE QueryInterface( REFIID iid, void** ppObject );
+	ULONG STDMETHODCALLTYPE AddRef();
+	ULONG STDMETHODCALLTYPE Release();
+	HRESULT STDMETHODCALLTYPE GetCaps( LPDSBCAPS pCaps );
+	HRESULT STDMETHODCALLTYPE GetCurrentPosition( LPDWORD pdwReadPosition, LPDWORD pdwWritePosition );
+	HRESULT STDMETHODCALLTYPE GetFormat( LPWAVEFORMATEX pFormat, DWORD dwBytes, LPDWORD pdwWritten );
+	HRESULT STDMETHODCALLTYPE GetVolume( LPLONG plVolume );
+	HRESULT STDMETHODCALLTYPE GetPan( LPLONG plPan );
+	HRESULT STDMETHODCALLTYPE GetFrequency( LPDWORD pdwFrequency );
+	HRESULT STDMETHODCALLTYPE GetStatus( LPDWORD pdwStatus );
+	HRESULT STDMETHODCALLTYPE Initialize( LPDIRECTSOUND pDirectSound, LPCDSBUFFERDESC pDesc );
+	HRESULT STDMETHODCALLTYPE Lock( DWORD dwOffset, DWORD dwBytes, LPVOID* ppFirst, LPDWORD pdwFirstBytes,
+		LPVOID* ppSecond, LPDWORD pdwSecondBytes, DWORD dwFlags );
+	HRESULT STDMETHODCALLTYPE Play( DWORD dwReserved, DWORD dwPriority, DWORD dwFlags );
+	HRESULT STDMETHODCALLTYPE SetCurrentPosition( DWORD dwPosition );
+	HRESULT STDMETHODCALLTYPE SetFormat( LPCWAVEFORMATEX pFormat );
+	HRESULT STDMETHODCALLTYPE SetVolume( LONG lVolume );
+	HRESULT STDMETHODCALLTYPE SetPan( LONG lPan );
+	HRESULT STDMETHODCALLTYPE SetFrequency( DWORD dwFrequency );
+	HRESULT STDMETHODCALLTYPE Stop();
+	HRESULT STDMETHODCALLTYPE Unlock( LPVOID pFirst, DWORD dwFirstBytes, LPVOID pSecond, DWORD dwSecondBytes );
+	HRESULT STDMETHODCALLTYPE Restore();
+	virtual HRESULT STDMETHODCALLTYPE SetNotificationPositions( DWORD dwCount, LPCDSBPOSITIONNOTIFY pNotifications );
+
+	HRESULT STDMETHODCALLTYPE SetA3dSuperCtrl( void* pData, DWORD dwFlags );
+	HRESULT STDMETHODCALLTYPE GetAllocationStatus( DWORD dwValue );
+	HRESULT STDMETHODCALLTYPE GetWave( DWORD dwValue );
+	HRESULT STDMETHODCALLTYPE GetDriverInfo( DWORD dwFirst, DWORD dwSecond );
+	HRESULT STDMETHODCALLTYPE SetNewBuffer( DWORD dwFirst, DWORD dwSecond );
+	HRESULT STDMETHODCALLTYPE SetA3dDirectCtrl( DWORD dwFirst, DWORD dwSecond );
+	HRESULT STDMETHODCALLTYPE GetStatusEx( DWORD dwValue );
+	HRESULT STDMETHODCALLTYPE GetPriority( LPDWORD pdwControl );
+	HRESULT STDMETHODCALLTYPE GetBufferState( LPDWORD pdwStatus );
+	HRESULT STDMETHODCALLTYPE SetPriority( DWORD dwFlags );
+	HRESULT STDMETHODCALLTYPE Mute();
+	HRESULT STDMETHODCALLTYPE UnMute();
+
+	HRESULT Init( const a3d_platform_buffer_desc_t* pDesc, void* pBufferToken );
+	HRESULT GetRenderStream( DalBufferInfo** ppStream );
+	HRESULT SetStream( DalBufferInfo* pStream );
+	HRESULT Duplicate( const ResManBuffer* pBuffer );
+	HRESULT Update( DWORD dwTime );
+
+protected:
+	LONG							m_cReferences;
+	void*							m_pBufferToken;
+	DalBufferInfo*			m_pStream;
+	void*							m_pRenderData;
+	IUnknown*						m_pOwner;
+	DWORD							m_dwBufferKind;
+	a3d_platform_buffer_desc_t	m_Desc;
+	HGLOBAL							m_hData;
+	LONG							m_lVolume;
+	LONG							m_lPan;
+	DWORD							m_dwControl;
+	DWORD							m_dwOriginalFrequency;
+	DWORD							m_dwFrequency;
+	DWORD							m_dwReadPosition;
+	DWORD							m_dwOverridePosition;
+	DWORD							m_dwStatus;
+	DWORD							m_dwFlags;
+	DWORD							m_dwNotificationCount;
+	DSBPOSITIONNOTIFY*			m_pNotifications;
+	HANDLE							m_hNotificationMutex;
+};
+
+class ResManStreamBuffer : public ResManBuffer
+{
+public:
+	ResManStreamBuffer( IUnknown* pOwner, DWORD dwBufferKind );
+	~ResManStreamBuffer();
+};
+
+typedef struct a3d_platform_buffer_node_s
+{
+	struct a3d_platform_buffer_node_s*	pNext;
+	struct a3d_platform_buffer_node_s*	pPrevious;
+	ResManBuffer*					pBuffer;
+} a3d_platform_buffer_node_t;
+
+typedef struct a3d_platform_buffer_list_s
+{
+	a3d_platform_buffer_node_t*	pHead;
+	a3d_platform_buffer_node_t*	pTail;
+	LONG						cBuffers;
+	a3d_platform_buffer_node_t*	pFreeNodes;
+	void*						pBlocks;
+	LONG						cBlockNodes;
+} a3d_platform_buffer_list_t;
+
+class IA3dDal : public IUnknown
+{
+public:
+	virtual HRESULT STDMETHODCALLTYPE InitializeEx( DWORD_PTR dwFirst, DWORD dwSecond,
+		void* pConfiguration, void* pBackend ) = 0;
+	virtual HRESULT STDMETHODCALLTYPE CreateSoundBufferEx( const a3d_platform_buffer_desc_t* pDesc,
+		BYTE* pbMode, IDirectSoundBuffer** ppBuffer, IUnknown* pOuter ) = 0;
+	virtual HRESULT STDMETHODCALLTYPE GetA3dCaps( void* pFirst, void* pSecond ) = 0;
+	virtual HRESULT STDMETHODCALLTYPE GetDriverInfo( void* pFirst, void* pSecond,
+		void* pThird, void* pFourth ) = 0;
+	virtual HRESULT STDMETHODCALLTYPE GetDS( IDirectSound** ppDirectSound ) = 0;
+	virtual HRESULT STDMETHODCALLTYPE GetDSDriverDesc( void* pFirst, void* pSecond ) = 0;
+	virtual HRESULT STDMETHODCALLTYPE QueryFunctionality( DWORD dwFirst, void* pSecond ) = 0;
+	virtual HRESULT STDMETHODCALLTYPE DeviceCompatibility5( void* pFirst, void* pSecond, void* pThird ) = 0;
+};
+
+class ResMan : public IDirectSound, public IA3dDal, public IA3d2
+{
+public:
+	ResMan();
+
+	HRESULT STDMETHODCALLTYPE QueryInterface( REFIID iid, void** ppObject );
+	ULONG STDMETHODCALLTYPE AddRef();
+	ULONG STDMETHODCALLTYPE Release();
+	HRESULT STDMETHODCALLTYPE GetCaps( LPDSCAPS pCaps );
+	HRESULT STDMETHODCALLTYPE CreateSoundBuffer( LPCDSBUFFERDESC pDesc, IDirectSoundBuffer** ppBuffer,
+		IUnknown* pOuter );
+	HRESULT STDMETHODCALLTYPE DuplicateSoundBuffer( IDirectSoundBuffer* pBuffer,
+		IDirectSoundBuffer** ppDuplicate );
+	HRESULT STDMETHODCALLTYPE SetCooperativeLevel( HWND hWindow, DWORD dwLevel );
+	HRESULT STDMETHODCALLTYPE Compact();
+	HRESULT STDMETHODCALLTYPE GetSpeakerConfig( LPDWORD pdwConfig );
+	HRESULT STDMETHODCALLTYPE SetSpeakerConfig( DWORD dwConfig );
+	HRESULT STDMETHODCALLTYPE Initialize( LPCGUID pDevice );
+
+	HRESULT STDMETHODCALLTYPE InitializeEx( DWORD_PTR dwFirst, DWORD dwSecond,
+		void* pConfiguration, void* pBackend );
+	HRESULT STDMETHODCALLTYPE CreateSoundBufferEx( const a3d_platform_buffer_desc_t* pDesc,
+		BYTE* pbMode, IDirectSoundBuffer** ppBuffer, IUnknown* pOuter );
+	HRESULT STDMETHODCALLTYPE GetA3dCaps( void* pFirst, void* pSecond );
+	HRESULT STDMETHODCALLTYPE GetDriverInfo( void* pFirst, void* pSecond,
+		void* pThird, void* pFourth );
+	HRESULT STDMETHODCALLTYPE GetDS( IDirectSound** ppDirectSound );
+	HRESULT STDMETHODCALLTYPE GetDSDriverDesc( void* pFirst, void* pSecond );
+	HRESULT STDMETHODCALLTYPE QueryFunctionality( DWORD dwFirst, void* pSecond );
+	HRESULT STDMETHODCALLTYPE DeviceCompatibility5( void* pFirst, void* pSecond, void* pThird );
+
+	HRESULT STDMETHODCALLTYPE SetOutputMode( DWORD dwFront, DWORD dwBack, DWORD dwQuad );
+	HRESULT STDMETHODCALLTYPE GetOutputMode( LPDWORD pdwFront, LPDWORD pdwBack, LPDWORD pdwQuad );
+	HRESULT STDMETHODCALLTYPE SetResourceManagerMode( DWORD dwMode );
+	HRESULT STDMETHODCALLTYPE GetResourceManagerMode( LPDWORD pdwMode );
+	HRESULT STDMETHODCALLTYPE SetHFAbsorbFactor( FLOAT flFactor );
+	HRESULT STDMETHODCALLTYPE GetHFAbsorbFactor( FLOAT* pflFactor );
+	HRESULT STDMETHODCALLTYPE RegisterVersion( DWORD dwVersion );
+	HRESULT STDMETHODCALLTYPE GetSoftwareCaps( LPA3DCAPS_SOFTWARE pCaps );
+	HRESULT STDMETHODCALLTYPE GetHardwareCaps( LPA3DCAPS_HARDWARE pCaps );
+
+	HRESULT StartRenderer( DWORD_PTR dwFirst, DWORD dwSecond, void* pConfiguration, void* pBackend );
+	HRESULT InitResMan( DWORD_PTR dwFirst, DWORD dwSecond, void* pConfiguration, void* pBackend );
+	HRESULT CreatePrimaryBuffer( a3d_platform_buffer_desc_t* pDesc, IDirectSoundBuffer** ppBuffer, IUnknown* pOuter );
+	HRESULT CreateSecondaryBuffer( a3d_platform_buffer_desc_t* pDesc, IDirectSoundBuffer** ppBuffer, IUnknown* pOuter );
+	DWORD GetSoftwareStreamCount();
+	DWORD CountPlayingSoftwareVoices();
+	DWORD GetFreeSoftwareVoices();
+	DWORD CountPlayingBuffers();
+	static DWORD WINAPI RenderThread( LPVOID pContext );
+	HRESULT FreeReleasedStreams( DWORD dwTime );
+	HRESULT HaltStoppedStreams( DWORD dwTime );
+	HRESULT EnsureStreamCapacity( DWORD dwTime );
+	HRESULT BuildPendingBuffers( DWORD dwTime );
+	HRESULT AssignStreams( DWORD dwTime );
+	HRESULT ProcessPlayingBuffers( DWORD dwTime );
+	void DebugBufferCounts();
+	HRESULT DetachStream( DWORD dwTime, ResManBuffer* pBuffer, DalBufferInfo* pStream );
+	HRESULT EnsurePoolCapacity( DWORD dwRequired, LPDWORD pdwCommitted, DalInfo* pPool );
+	HRESULT CommitStreams( DWORD dwTime, DalInfo* pPool, LPLONG plRemaining,
+		a3d_platform_buffer_node_t** ppNext );
+
+protected:
+	a3d_platform_buffer_list_t	m_SoftwareBuffers;
+	a3d_platform_buffer_list_t	m_PendingBuffers;
+	a3d_platform_buffer_list_t	m_HardwareBuffers;
+	DWORD							m_dwReserved;
+	IA3d2*							m_pA3dBackend;
+	DalInfo*				m_pDefaultPool;
+	DalInfo*				m_pHrtfPool;
+	DalInfo*				m_pSecondaryPool;
+	DWORD							m_dwResourceManagerMode;
+	DWORD							m_dwThreadId;
+	HANDLE							m_hThread;
+	HANDLE							m_hUpdateEvent;
+	DWORD							m_dwWaitTime;
+	DWORD							m_dwUpdateInterval;
+	DWORD							m_dwPreviousUpdate;
+	LONG							m_cReferences;
+	DWORD							m_dwInitialized;
+};

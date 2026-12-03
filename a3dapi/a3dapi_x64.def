@@ -1,0 +1,4 @@
+LIBRARY A3dApi
+EXPORTS
+	DllGetClassObject @2 PRIVATE
+	DllCanUnloadNow @3 PRIVATE
