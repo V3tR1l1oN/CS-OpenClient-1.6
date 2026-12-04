@@ -13,7 +13,7 @@
 ![Windows](https://img.shields.io/badge/WINDOWS-x64-505d45?style=for-the-badge&logo=windows&logoColor=white)
 ![OpenGL](https://img.shields.io/badge/OPENGL-4.6-c9a354?style=for-the-badge&logo=opengl&logoColor=white)
 ![GoldSrc](https://img.shields.io/badge/GOLDSRC-10210-505d45?style=for-the-badge)
-![Protocol](https://img.shields.io/badge/PROTOCOL-48-c9a354?style=for-the-badge)
+[![Протокол 48](https://img.shields.io/badge/PROTOCOL-48-c9a354?style=for-the-badge)](#протокол-48)
 
 [**Возможности**](#возможности) &nbsp;·&nbsp; [**Презентация**](#презентация) &nbsp;·&nbsp; [**Команды**](#команды-и-настройки) &nbsp;·&nbsp; [**Сборка из исходников**](#собрать-установщик) &nbsp;·&nbsp; [**Лицензии**](#исходники-форки-и-лицензии)
 
@@ -145,6 +145,10 @@ Setup уже содержит игровые данные. Компилятор 
 | Сборка | 19 игровых модулей, графический сборщик, проверка x64-бинарников и упаковка Setup в один EXE. |
 
 Никаких обещаний «нулевой задержки», гарантированного прироста FPS или изменения серверной регистрации попаданий: результат зависит от железа, сети и сервера.
+
+### Протокол 48
+
+48 — версия сетевого протокола GoldSrc, которую использует клиент для связи с серверами Counter-Strike 1.6. Это номер версии протокола, а не частота обновления сервера. Возможность подключения также зависит от требований сервера к авторизации и VAC.
 
 ### Ваши настройки — ваши правила
 
