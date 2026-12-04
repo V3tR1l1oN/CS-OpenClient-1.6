@@ -10,9 +10,9 @@
 [![Скачать Setup v1.6.0](https://img.shields.io/badge/СКАЧАТЬ_SETUP-v1.6.0-567247?style=for-the-badge&logo=github&logoColor=white)](https://github.com/V3tR1l1oN/CS-OpenClient-1.6/releases/download/v1.6.0/CS.OpenClient.1.6.Setup.exe)
 [![Открыть релиз](https://img.shields.io/badge/РЕЛИЗ-800_МиБ-a87930?style=for-the-badge)](https://github.com/V3tR1l1oN/CS-OpenClient-1.6/releases/tag/v1.6.0)
 
-![Windows](https://img.shields.io/badge/WINDOWS-x64-505d45?style=for-the-badge&logo=windows&logoColor=white)
-![OpenGL](https://img.shields.io/badge/OPENGL-4.6-c9a354?style=for-the-badge&logo=opengl&logoColor=white)
-![GoldSrc](https://img.shields.io/badge/GOLDSRC-10210-505d45?style=for-the-badge)
+[![Windows x64](https://img.shields.io/badge/WINDOWS-x64-505d45?style=for-the-badge&logo=windows&logoColor=white)](#скачать-и-запустить)
+[![OpenGL 4.6](https://img.shields.io/badge/OPENGL-4.6-c9a354?style=for-the-badge&logo=opengl&logoColor=white)](#под-капотом)
+[![GoldSrc 10210](https://img.shields.io/badge/GOLDSRC-10210-505d45?style=for-the-badge)](#главное-в-openclient)
 [![Протокол 48](https://img.shields.io/badge/PROTOCOL-48-c9a354?style=for-the-badge)](#протокол-48)
 
 [**Возможности**](#возможности) &nbsp;·&nbsp; [**Презентация**](#презентация) &nbsp;·&nbsp; [**Команды**](#команды-и-настройки) &nbsp;·&nbsp; [**Сборка из исходников**](#собрать-установщик) &nbsp;·&nbsp; [**Лицензии**](#исходники-форки-и-лицензии)
