@@ -10,9 +10,9 @@
 [![Скачать Setup v1.6.0](https://img.shields.io/badge/СКАЧАТЬ_SETUP-v1.6.0-567247?style=for-the-badge&logo=github&logoColor=white)](https://github.com/V3tR1l1oN/CS-OpenClient-1.6/releases/download/v1.6.0/CS.OpenClient.1.6.Setup.exe)
 [![Открыть релиз](https://img.shields.io/badge/РЕЛИЗ-800_МиБ-a87930?style=for-the-badge)](https://github.com/V3tR1l1oN/CS-OpenClient-1.6/releases/tag/v1.6.0)
 
-[![Windows x64](https://img.shields.io/badge/WINDOWS-x64-505d45?style=for-the-badge&logo=windows&logoColor=white)](#скачать-и-запустить)
-[![OpenGL 4.6](https://img.shields.io/badge/OPENGL-4.6-c9a354?style=for-the-badge&logo=opengl&logoColor=white)](#под-капотом)
-[![GoldSrc 10210](https://img.shields.io/badge/GOLDSRC-10210-505d45?style=for-the-badge)](#главное-в-openclient)
+[![Windows x64](https://img.shields.io/badge/WINDOWS-x64-505d45?style=for-the-badge&logo=windows&logoColor=white)](#windows-x64)
+[![OpenGL 4.6](https://img.shields.io/badge/OPENGL-4.6-c9a354?style=for-the-badge&logo=opengl&logoColor=white)](#opengl-46)
+[![GoldSrc 10210](https://img.shields.io/badge/GOLDSRC-10210-505d45?style=for-the-badge)](#goldsrc-10210)
 [![Протокол 48](https://img.shields.io/badge/PROTOCOL-48-c9a354?style=for-the-badge)](#протокол-48)
 
 [**Возможности**](#возможности) &nbsp;·&nbsp; [**Презентация**](#презентация) &nbsp;·&nbsp; [**Команды**](#команды-и-настройки) &nbsp;·&nbsp; [**Сборка из исходников**](#собрать-установщик) &nbsp;·&nbsp; [**Лицензии**](#исходники-форки-и-лицензии)
@@ -43,6 +43,10 @@
 2. Запустите установщик, затем игру. Для ручного запуска — `hl.exe -game cstrike`.
 
 Setup уже содержит игровые данные. Компилятор и отдельная установка CS 1.6 не нужны. Для разработчиков: [сборка из репозитория](#собрать-установщик).
+
+### Windows x64
+
+Клиент и установщик собраны для 64-битной Windows. Поддерживаемая платформа — Windows 10/11 x64.
 
 | Платформа | Графика | Авторизация |
 | :--- | :--- | :--- |
@@ -145,6 +149,14 @@ Setup уже содержит игровые данные. Компилятор 
 | Сборка | 19 игровых модулей, графический сборщик, проверка x64-бинарников и упаковка Setup в один EXE. |
 
 Никаких обещаний «нулевой задержки», гарантированного прироста FPS или изменения серверной регистрации попаданий: результат зависит от железа, сети и сервера.
+
+### OpenGL 4.6
+
+OpenGL 4.6 — графический API, который использует обновлённый рендерер клиента. Нужен драйвер видеокарты с поддержкой OpenGL 4.6 или новее. Рендерер использует шейдеры, пакетную отрисовку моделей и текста и переиспользует атласы шрифтов.
+
+### GoldSrc 10210
+
+GoldSrc build 10210 — базовая версия движка, на которую ориентируется реконструкция OpenClient. Номер `10210` обозначает сборку движка; версия сетевого протокола указана отдельно.
 
 ### Протокол 48
 
