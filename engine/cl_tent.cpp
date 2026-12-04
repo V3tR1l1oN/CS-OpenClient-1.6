@@ -149,6 +149,8 @@ int CL_AddVisibleEntity( cl_entity_t* pEntity )
 	return 1;
 }
 
+float S_AutomaticGunfireGain();
+
 void CL_TempEntPlaySound( TEMPENTITY* pTemp, float damp )
 {
 	sfx_t* rgsfx[6] = {};
@@ -192,6 +194,11 @@ void CL_TempEntPlaySound( TEMPENTITY* pTemp, float damp )
 		rgsfx[4] = cl_sfx_ric5;
 		count = 5;
 		break;
+	case BOUNCE_AUTOMATIC_SHELL:
+		fvol *= S_AutomaticGunfireGain();
+		if ( fvol == 0.0f )
+			return;
+		[[fallthrough]];
 	case BOUNCE_SHELL:
 		rgsfx[0] = cl_sfx_pl_shell1;
 		rgsfx[1] = cl_sfx_pl_shell2;
@@ -714,7 +721,9 @@ TEMPENTITY* R_TempModel( float* pos, float* dir, float* angles, float life, int 
 		break;
 	case TE_BOUNCE_SHELL:
 	case TE_BOUNCE_SHOTSHELL:
-		pTemp->hitSound = soundtype == TE_BOUNCE_SHELL ? BOUNCE_SHELL : BOUNCE_SHOTSHELL;
+	case TE_BOUNCE_AUTOMATIC_SHELL:
+		pTemp->hitSound = soundtype == TE_BOUNCE_AUTOMATIC_SHELL ? BOUNCE_AUTOMATIC_SHELL
+			: soundtype == TE_BOUNCE_SHOTSHELL ? BOUNCE_SHOTSHELL : BOUNCE_SHELL;
 		pTemp->entity.baseline.angles[0] = RandomFloat( -512, 511 );
 		pTemp->entity.baseline.angles[1] = RandomFloat( -256, 255 );
 		pTemp->entity.baseline.angles[2] = RandomFloat( -256, 255 );

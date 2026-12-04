@@ -18,6 +18,7 @@
 #include "event_args.h"
 #include "event_api.h"
 #include "const.h"
+#include "SoundMix.h"
 #include "r_efx.h"
 #include "pm_defs.h"
 extern "C"
@@ -321,7 +322,8 @@ char EV_HLDM_PlayTextureSound( int, pmtrace_t* trace, float* source, float* end,
 	}
 	int pitch = 96 + gEngfuncs.pfnRandomLong( 0, 15 );
 	int sound = gEngfuncs.pfnRandomLong( 0, count - 1 );
-	gEngfuncs.pEventAPI->EV_PlaySound( 0, trace->endpos, CHAN_STATIC, sounds[sound], volume, attenuation, 0, pitch );
+	gEngfuncs.pEventAPI->EV_PlaySound( 0, trace->endpos, CHAN_STATIC, sounds[sound], volume, attenuation,
+		SoundMix::LocalImpactFlag, pitch );
 	return textureType;
 }
 
@@ -1368,7 +1370,7 @@ void EV_FireM4A1( event_args_t* args )
 	}
 	else
 		EV_GetDefaultShellInfo( args, origin, velocity, shellVelocity, shellOrigin, forward, right, up, 20, -12, 4, false );
-	EV_EjectBrass( shellOrigin, shellVelocity, angles.y, shell, TE_BOUNCE_SHELL, index, 10 );
+	EV_EjectBrass( shellOrigin, shellVelocity, angles.y, shell, TE_BOUNCE_AUTOMATIC_SHELL, index, 10 );
 	if ( silenced )
 	{
 		int pitch = gEngfuncs.pfnRandomLong( 0, 15 ) + 94;
@@ -1421,7 +1423,7 @@ void EV_FireAK47( event_args_t* args )
 	}
 	else
 		EV_GetDefaultShellInfo( args, origin, velocity, shellVelocity, shellOrigin, forward, right, up, 20, -12, 4, false );
-	EV_EjectBrass( shellOrigin, shellVelocity, angles.y, shell, TE_BOUNCE_SHELL, index, 9 );
+	EV_EjectBrass( shellOrigin, shellVelocity, angles.y, shell, TE_BOUNCE_AUTOMATIC_SHELL, index, 9 );
 	int pitch = gEngfuncs.pfnRandomLong( 0, 15 ) + 94;
 	gEngfuncs.pEventAPI->EV_PlaySound( index, origin, CHAN_WEAPON, "weapons/ak47-1.wav", 1, 0.4f, 0, pitch );
 	Vector source;
@@ -1464,7 +1466,7 @@ void EV_FireUMP45( event_args_t* args )
 	}
 	else
 		EV_GetDefaultShellInfo( args, origin, velocity, shellVelocity, shellOrigin, forward, right, up, 20, -12, 4, false );
-	EV_EjectBrass( shellOrigin, shellVelocity, angles.y, shell, TE_BOUNCE_SHELL, index, 13 );
+	EV_EjectBrass( shellOrigin, shellVelocity, angles.y, shell, TE_BOUNCE_AUTOMATIC_SHELL, index, 13 );
 	int pitch = gEngfuncs.pfnRandomLong( 0, 15 ) + 94;
 	gEngfuncs.pEventAPI->EV_PlaySound( index, origin, CHAN_WEAPON, "weapons/ump45-1.wav", 1, 0.64f, 0, pitch );
 	Vector source;
@@ -1937,7 +1939,7 @@ void EV_FireSG552( event_args_t* args )
 	}
 	else
 		EV_GetDefaultShellInfo( args, origin, velocity, shellVelocity, shellOrigin, forward, right, up, 20, -12, 4, false );
-	EV_EjectBrass( shellOrigin, shellVelocity, angles.y, shell, TE_BOUNCE_SHELL, index, 15 );
+	EV_EjectBrass( shellOrigin, shellVelocity, angles.y, shell, TE_BOUNCE_AUTOMATIC_SHELL, index, 15 );
 	int pitch = gEngfuncs.pfnRandomLong( 0, 15 ) + 94;
 	gEngfuncs.pEventAPI->EV_PlaySound( index, origin, CHAN_WEAPON, "weapons/sg552-1.wav", 1, 0.4f, 0, pitch );
 	Vector source;
@@ -1982,7 +1984,7 @@ void EV_FireTMP( event_args_t* args )
 	}
 	else
 		EV_GetDefaultShellInfo( args, origin, velocity, shellVelocity, shellOrigin, forward, right, up, 20, -12, 4, false );
-	EV_EjectBrass( shellOrigin, shellVelocity, angles.y, shell, TE_BOUNCE_SHELL, index, 8 );
+	EV_EjectBrass( shellOrigin, shellVelocity, angles.y, shell, TE_BOUNCE_AUTOMATIC_SHELL, index, 8 );
 	int pitch = gEngfuncs.pfnRandomLong( 0, 15 ) + 94;
 	gEngfuncs.pEventAPI->EV_PlaySound( index, origin, CHAN_WEAPON, "weapons/tmp-1.wav", 1, 1.6f, 0, pitch );
 	Vector source;
@@ -2027,7 +2029,7 @@ void EV_FireMac10( event_args_t* args )
 	}
 	else
 		EV_GetDefaultShellInfo( args, origin, velocity, shellVelocity, shellOrigin, forward, right, up, 20, -12, 4, false );
-	EV_EjectBrass( shellOrigin, shellVelocity, angles.y, shell, TE_BOUNCE_SHELL, index, 7 );
+	EV_EjectBrass( shellOrigin, shellVelocity, angles.y, shell, TE_BOUNCE_AUTOMATIC_SHELL, index, 7 );
 	int pitch = gEngfuncs.pfnRandomLong( 0, 15 ) + 94;
 	gEngfuncs.pEventAPI->EV_PlaySound( index, origin, CHAN_WEAPON, "weapons/mac10-1.wav", 1, 0.72f, 0, pitch );
 	Vector source;
@@ -2072,7 +2074,7 @@ void EV_FireP90( event_args_t* args )
 	}
 	else
 		EV_GetDefaultShellInfo( args, origin, velocity, shellVelocity, shellOrigin, forward, right, up, 20, -12, 4, false );
-	EV_EjectBrass( shellOrigin, shellVelocity, angles.y, shell, TE_BOUNCE_SHELL, index, 10 );
+	EV_EjectBrass( shellOrigin, shellVelocity, angles.y, shell, TE_BOUNCE_AUTOMATIC_SHELL, index, 10 );
 	int pitch = gEngfuncs.pfnRandomLong( 0, 15 ) + 94;
 	gEngfuncs.pEventAPI->EV_PlaySound( index, origin, CHAN_WEAPON, "weapons/p90-1.wav", 1, 0.64f, 0, pitch );
 	Vector source;
@@ -2117,7 +2119,7 @@ void EV_FireM249( event_args_t* args )
 	}
 	else
 		EV_GetDefaultShellInfo( args, origin, velocity, shellVelocity, shellOrigin, forward, right, up, 20, -12, 4, false );
-	EV_EjectBrass( shellOrigin, shellVelocity, angles.y, shell, TE_BOUNCE_SHELL, index, 10 );
+	EV_EjectBrass( shellOrigin, shellVelocity, angles.y, shell, TE_BOUNCE_AUTOMATIC_SHELL, index, 10 );
 	int pitch = gEngfuncs.pfnRandomLong( 0, 15 ) + 94;
 	gEngfuncs.pEventAPI->EV_PlaySound( index, origin, CHAN_WEAPON, "weapons/m249-1.wav", 1, 0.52f, 0, pitch );
 	Vector source;
@@ -2160,7 +2162,7 @@ void EV_FireMP5N( event_args_t* args )
 	}
 	else
 		EV_GetDefaultShellInfo( args, origin, velocity, shellVelocity, shellOrigin, forward, right, up, 20, -12, 4, false );
-	EV_EjectBrass( shellOrigin, shellVelocity, angles.y, shell, TE_BOUNCE_SHELL, index, 13 );
+	EV_EjectBrass( shellOrigin, shellVelocity, angles.y, shell, TE_BOUNCE_AUTOMATIC_SHELL, index, 13 );
 	int pitch = gEngfuncs.pfnRandomLong( 0, 15 ) + 94;
 	gEngfuncs.pEventAPI->EV_PlaySound( index, origin, CHAN_WEAPON, "weapons/mp5-1.wav", 1, 0.64f, 0, pitch );
 	Vector source;
@@ -2205,7 +2207,7 @@ void EV_FireAug( event_args_t* args )
 	}
 	else
 		EV_GetDefaultShellInfo( args, origin, velocity, shellVelocity, shellOrigin, forward, right, up, 20, -12, 4, false );
-	EV_EjectBrass( shellOrigin, shellVelocity, angles.y, shell, TE_BOUNCE_SHELL, index, 8 );
+	EV_EjectBrass( shellOrigin, shellVelocity, angles.y, shell, TE_BOUNCE_AUTOMATIC_SHELL, index, 8 );
 	int pitch = gEngfuncs.pfnRandomLong( 0, 15 ) + 94;
 	gEngfuncs.pEventAPI->EV_PlaySound( index, origin, CHAN_WEAPON, "weapons/aug-1.wav", 1, ATTN_NORM * 0.6f, 0, pitch );
 	Vector source;
@@ -2247,7 +2249,7 @@ void EV_FireGalil( event_args_t* args )
 	}
 	else
 		EV_GetDefaultShellInfo( args, origin, velocity, shellVelocity, shellOrigin, forward, right, up, 20, -12, 4, false );
-	EV_EjectBrass( shellOrigin, shellVelocity, angles.y, shell, TE_BOUNCE_SHELL, index, 9 );
+	EV_EjectBrass( shellOrigin, shellVelocity, angles.y, shell, TE_BOUNCE_AUTOMATIC_SHELL, index, 9 );
 	int sound = gEngfuncs.pfnRandomLong( 0, 1 );
 	int pitch = gEngfuncs.pfnRandomLong( 0, 15 ) + 94;
 	gEngfuncs.pEventAPI->EV_PlaySound( index, origin, CHAN_WEAPON,
@@ -2293,7 +2295,7 @@ void EV_FireFamas( event_args_t* args )
 	}
 	else
 		EV_GetDefaultShellInfo( args, origin, velocity, shellVelocity, shellOrigin, forward, right, up, 20, -12, 4, false );
-	EV_EjectBrass( shellOrigin, shellVelocity, angles.y, shell, TE_BOUNCE_SHELL, index, 8 );
+	EV_EjectBrass( shellOrigin, shellVelocity, angles.y, shell, TE_BOUNCE_AUTOMATIC_SHELL, index, 8 );
 	int sound = gEngfuncs.pfnRandomLong( 0, 1 );
 	int pitch = gEngfuncs.pfnRandomLong( 0, 15 ) + 94;
 	gEngfuncs.pEventAPI->EV_PlaySound( index, origin, CHAN_WEAPON,

@@ -7,8 +7,8 @@
 **Полная сборка Counter-Strike 1.6 для Windows x64 — скачай Setup и играй.**<br>
 Неофициальная реконструкция с открытыми исходниками, настраиваемым HUD, пространственным звуком и переработанными вводом, графикой и сетью.
 
-[![Скачать Setup v1.6.0](https://img.shields.io/badge/СКАЧАТЬ_SETUP-v1.6.0-567247?style=for-the-badge&logo=github&logoColor=white)](https://github.com/V3tR1l1oN/CS-OpenClient-1.6/releases/download/v1.6.0/CS.OpenClient.1.6.Setup.exe)
-[![Открыть релиз](https://img.shields.io/badge/РЕЛИЗ-800_МиБ-a87930?style=for-the-badge)](https://github.com/V3tR1l1oN/CS-OpenClient-1.6/releases/tag/v1.6.0)
+[![Скачать Setup v1.6.1](https://img.shields.io/badge/СКАЧАТЬ_SETUP-v1.6.1-567247?style=for-the-badge&logo=github&logoColor=white)](https://github.com/V3tR1l1oN/CS-OpenClient-1.6/releases/download/v1.6.1/CS.OpenClient.1.6.Setup.exe)
+[![Открыть релиз](https://img.shields.io/badge/РЕЛИЗ-800_МиБ-a87930?style=for-the-badge)](https://github.com/V3tR1l1oN/CS-OpenClient-1.6/releases/tag/v1.6.1)
 
 [![Windows x64](https://img.shields.io/badge/WINDOWS-x64-505d45?style=for-the-badge&logo=windows&logoColor=white)](#windows-x64)
 [![OpenGL 1.1](https://img.shields.io/badge/OPENGL-1.1-505d45?style=for-the-badge&logo=opengl&logoColor=white)](#opengl-11)
@@ -40,7 +40,7 @@
 
 ## Скачать и запустить
 
-1. Скачайте [**CS OpenClient 1.6 Setup.exe**](https://github.com/V3tR1l1oN/CS-OpenClient-1.6/releases/download/v1.6.0/CS.OpenClient.1.6.Setup.exe) из релиза `v1.6.0`.
+1. Скачайте [**CS OpenClient 1.6 Setup.exe**](https://github.com/V3tR1l1oN/CS-OpenClient-1.6/releases/download/v1.6.1/CS.OpenClient.1.6.Setup.exe) из релиза `v1.6.1`.
 2. Запустите установщик, затем игру. Для ручного запуска — `hl.exe -game cstrike`.
 
 **В Setup уже есть клиент, карты, модели, звуки и остальные игровые ресурсы.** Не нужно заранее устанавливать CS 1.6, скачивать отдельный клиент или искать игровые файлы.

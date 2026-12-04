@@ -181,10 +181,15 @@ cvar_t voice_enable = { "voice_enable", "1", FCVAR_ARCHIVE | FCVAR_FILTERSTUFFTE
 cvar_t voice_dsound = { "voice_dsound", "1" };
 cvar_t voice_forcemicrecord = { "voice_forcemicrecord", "1", FCVAR_ARCHIVE };
 
-static bool Voice_OpenCapture()
+static bool Voice_StartCapture()
 {
 	if ( g_pVoiceRecord )
-		return true;
+	{
+		if ( g_pVoiceRecord->RecordStart() )
+			return true;
+		g_pVoiceRecord->Release();
+		g_pVoiceRecord = NULL;
+	}
 	if ( !g_pEncodeCodec )
 		return false;
 
@@ -192,30 +197,33 @@ static bool Voice_OpenCapture()
 	// recording is requested; receiving voice needs the codecs alone.
 	const int sampleRate = g_VoiceSampleFormat.nSamplesPerSec;
 #if defined( _WIN32 )
-	if ( voice_dsound.value )
+	const bool preferDirectSound = voice_dsound.value != 0.0f;
+	const auto createPrimary = preferDirectSound ? CreateVoiceRecord_DSound : CreateVoiceRecord_WaveIn;
+	const auto createFallback = preferDirectSound ? CreateVoiceRecord_WaveIn : CreateVoiceRecord_DSound;
+	for ( auto create : { createPrimary, createFallback } )
 	{
-		g_pVoiceRecord = CreateVoiceRecord_DSound( sampleRate );
+		g_pVoiceRecord = create( sampleRate );
 		if ( !g_pVoiceRecord )
-			g_pVoiceRecord = CreateVoiceRecord_WaveIn( sampleRate );
-	}
-	else
-	{
-		g_pVoiceRecord = CreateVoiceRecord_WaveIn( sampleRate );
-		if ( !g_pVoiceRecord )
-			g_pVoiceRecord = CreateVoiceRecord_DSound( sampleRate );
+			continue;
+		if ( voice_forcemicrecord.value && g_pMixerControls )
+			g_pMixerControls->SelectMicrophoneForWaveInput();
+		if ( g_pVoiceRecord->RecordStart() )
+			return true;
+		g_pVoiceRecord->Release();
+		g_pVoiceRecord = NULL;
 	}
 #else
 	g_pVoiceRecord = CreateVoiceRecord( sampleRate );
-#endif
-	if ( !g_pVoiceRecord )
+	if ( g_pVoiceRecord )
 	{
-		Con_Printf( "Unable to initialize microphone capture.\n" );
-		return false;
+		if ( g_pVoiceRecord->RecordStart() )
+			return true;
+		g_pVoiceRecord->Release();
+		g_pVoiceRecord = NULL;
 	}
-
-	if ( voice_forcemicrecord.value && g_pMixerControls )
-		g_pMixerControls->SelectMicrophoneForWaveInput();
-	return true;
+#endif
+	Con_Printf( "Unable to start microphone capture.\n" );
+	return false;
 }
 
 void CVoiceChannel::Init( int nEntity )
@@ -286,13 +294,12 @@ int VoiceTweak_StartVoiceTweakMode()
 		SteamUser()->StartVoiceRecording();
 		g_bVoiceRecording = TRUE;
 	}
-	else if ( Voice_OpenCapture() )
-		g_bVoiceRecording = g_pVoiceRecord->RecordStart();
 	else
-		g_bVoiceRecording = FALSE;
+		g_bVoiceRecording = Voice_StartCapture();
 
-	if ( g_bVoiceRecording )
-		ClientDLL_VoiceStatus( VOICE_LOCAL_PLAYER, true );
+	if ( !g_bVoiceRecording )
+		return 0;
+	ClientDLL_VoiceStatus( VOICE_LOCAL_PLAYER, true );
 
 	if ( !g_bInTweakMode )
 		Voice_AssignChannel( TWEAKMODE_ENTITYINDEX );
@@ -611,10 +618,8 @@ qboolean Voice_RecordStart( const char* pUncompressedFile, const char* pDecompre
 		SteamUser()->StartVoiceRecording();
 		g_bVoiceRecording = TRUE;
 	}
-	else if ( Voice_OpenCapture() )
-		g_bVoiceRecording = g_pVoiceRecord->RecordStart();
 	else
-		g_bVoiceRecording = FALSE;
+		g_bVoiceRecording = Voice_StartCapture();
 
 	if ( g_bVoiceRecording )
 		ClientDLL_VoiceStatus( VOICE_LOCAL_PLAYER, true );

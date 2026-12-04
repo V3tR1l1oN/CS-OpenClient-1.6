@@ -133,11 +133,18 @@ float S_GunfireCompression()
 	return S_MixGain( SoundMix::GunfireCompression );
 }
 
-static SoundMix::Group S_ClassifySound( const char* name )
+float S_AutomaticGunfireGain()
+{
+	return S_MixGain( SoundMix::Automatic );
+}
+
+static SoundMix::Group S_ClassifySound( const char* name, int flags )
 {
 	using namespace SoundMix;
 	if ( name[0] == '?' || name[0] == CHAR_SENTENCE || name[0] == CHAR_DRYMIX )
 		return Unchanged; // Voice chat and VOX already have separate controls.
+	if ( flags & LocalImpactFlag )
+		return Impacts;
 	if ( name[0] == CHAR_STREAM )
 		++name;
 
@@ -184,7 +191,10 @@ static SoundMix::Group S_ClassifySound( const char* name )
 		starts( sample, "flashbang" ) || starts( sample, "sg_explode" ) || starts( sample, "smokegrenade" ) ||
 		starts( sample, "explode" ) || starts( sample, "pinpull" ) )
 		return Grenades;
-	if ( starts( sample, "ric_" ) || starts( sample, "headshot" ) )
+	const bool numberedRicochet = starts( sample, "ric" ) && sample.size() > 3 &&
+		sample[3] >= '0' && sample[3] <= '9';
+	if ( numberedRicochet || starts( sample, "ric_" ) || starts( sample, "bullet_hit" ) ||
+		starts( sample, "headshot" ) )
 		return Impacts;
 
 	// Match shot variants without assigning reloads, bolt pulls or silencers to gunfire.
@@ -651,7 +661,7 @@ void S_StartDynamicSound(
 	channel->pitch = effectivePitch;
 	channel->isentence = -1;
 	channel->dist_mult = distanceMultiplier;
-	channel->mixGroup = S_ClassifySound( sfx->name );
+	channel->mixGroup = S_ClassifySound( sfx->name, flags );
 	if ( !SND_Spatialize( channel ) && entchannel != CHAN_STREAM )
 	{
 		channel->sfx = nullptr;
@@ -767,7 +777,7 @@ void S_StartStaticSound(
 	channel->entnum = entnum;
 	channel->pitch = effectivePitch;
 	channel->entchannel = entchannel;
-	channel->mixGroup = S_ClassifySound( sfx->name );
+	channel->mixGroup = S_ClassifySound( sfx->name, flags );
 	if ( !sentence && effectivePitch != PITCH_NORM )
 		VOX_MakeSingleWordSentence( channel, effectivePitch );
 	VOX_TrimStartEndTimes( channel, cache );

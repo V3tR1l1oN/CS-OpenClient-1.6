@@ -2,6 +2,9 @@
 
 namespace SoundMix
 {
+	// Local event API only; this flag is not encoded in network sound messages.
+	inline constexpr int LocalImpactFlag = 1 << 16;
+
 	enum Group
 	{
 		Unchanged = -1,

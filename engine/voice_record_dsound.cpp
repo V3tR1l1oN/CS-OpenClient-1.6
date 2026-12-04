@@ -75,7 +75,7 @@ void VoiceRecord_DSound::Term()
 		m_pCapture->Release();
 
 	if ( m_hWrapEvent )
-		DeleteObject( (HGDIOBJ)m_hWrapEvent );
+		CloseHandle( m_hWrapEvent );
 
 	if ( m_hInstDS )
 		FreeLibrary( m_hInstDS );
@@ -95,11 +95,18 @@ void VoiceRecord_DSound::Release()
 
 bool VoiceRecord_DSound::RecordStart()
 {
+	ResetEvent( m_hWrapEvent );
+	m_WrapOffset = 0;
+	if ( FAILED( m_pCaptureBuffer->GetCurrentPosition( NULL, &m_LastReadPos ) ) )
+		return false;
+	if ( FAILED( m_pCaptureBuffer->Start( DSCBSTART_LOOPING ) ) )
+		return false;
 	return true;
 }
 
 void VoiceRecord_DSound::RecordStop()
 {
+	m_pCaptureBuffer->Stop();
 }
 
 void VoiceRecord_DSound::Idle()
@@ -126,10 +133,12 @@ int VoiceRecord_DSound::GetRecordedData( short* pOut, int nSamples )
 	dwCapturePos += m_WrapOffset;
 	dwReadPos += m_WrapOffset;
 
-	DWORD nMaxBytes = nSamples;
+	DWORD nMaxBytes = static_cast<DWORD>( nSamples ) * sizeof( short );
 	DWORD dwStartPos = nMaxBytes < dwReadPos ? dwReadPos - nMaxBytes : 0;
 	if ( dwStartPos < m_LastReadPos )
 		dwStartPos = m_LastReadPos;
+	if ( dwStartPos >= dwReadPos )
+		return 0;
 
 	void *pData1, *pData2;
 	DWORD dwData1Bytes, dwData2Bytes;
@@ -211,8 +220,7 @@ bool VoiceRecord_DSound::Init( int sampleRate )
 	if ( FAILED( hr ) )
 		goto HandleError;
 
-	// Start capturing.
-	return SUCCEEDED( m_pCaptureBuffer->Start( DSCBSTART_LOOPING ) );
+	return true;
 
 HandleError:
 	Term();

@@ -108,7 +108,7 @@ void CVoiceLabel::SetLocation( const char* location )
 	}
 	else
 	{
-		wchar_t* temporary = new wchar_t[strlen( location ) + 1];
+		wchar_t temporary[512] = L"";
 		vgui2::localize()->ConvertANSIToUnicode( location, temporary, sizeof( temporary ) );
 		if ( m_locationString && wcscmp( temporary, m_locationString ) )
 		{
@@ -120,7 +120,6 @@ void CVoiceLabel::SetLocation( const char* location )
 			m_locationString = CloneWString( temporary );
 			RebuildLabelText();
 		}
-		delete[] temporary;
 	}
 }
 
@@ -210,6 +209,7 @@ int CVoiceStatusHud::VidInit()
 
 void CVoiceStatusHud::CreateEntities()
 {
+	RepositionLabels();
 	if ( !m_VoiceHeadModel )
 		return;
 	cl_entity_s* localPlayer = gEngfuncs.GetLocalPlayer();
@@ -284,10 +284,16 @@ CVoiceLabel* CVoiceStatusHud::GetFreeVoiceLabel()
 
 void CVoiceStatusHud::RepositionLabels()
 {
+	const bool showLabels = m_pHelper && m_pHelper->CanShowSpeakerLabels();
 	int y = gHUD.m_scrinfo.iHeight / 2;
 	for ( int index = 0; index < m_Labels.Count(); ++index )
 	{
 		CVoiceLabel* label = m_Labels[index];
+		if ( label->GetClientIndex() < 0 )
+			continue;
+		label->SetVisible( showLabels );
+		if ( !showLabels )
+			continue;
 		int width, height;
 		label->GetContentSize( width, height );
 		label->SetBounds( gHUD.m_scrinfo.iWidth - width - 8, y );
@@ -340,8 +346,6 @@ void CVoiceStatusHud::UpdateSpeakerStatus( int player, bool talking )
 					label->SetPlayerName( info.name );
 					label->SetLocation( m_pHelper->GetPlayerLocation( player ) );
 					label->SetClientIndex( player - 1 );
-					if ( !m_pHelper || m_pHelper->CanShowSpeakerLabels() )
-						label->SetVisible( true );
 				}
 			}
 		}
