@@ -53,9 +53,6 @@ try {
     if (!(Get-ChildItem -Path (Join-Path $game 'cstrike\maps\*.bsp') -File)) {
         throw 'Missing maps in game\cstrike\maps.'
     }
-    if (!(Test-Path -LiteralPath (Join-Path $root 'external\installed\x64-windows-static-md\lib\SDL2-static.lib'))) {
-        throw 'Missing x64 dependencies. See the vcpkg commands in README.md.'
-    }
     $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
     $msbuild = if (Test-Path -LiteralPath $vswhere) {
         & $vswhere -latest -products '*' -requires Microsoft.Component.MSBuild -find 'MSBuild\Current\Bin\MSBuild.exe' |
@@ -72,6 +69,18 @@ try {
         throw 'Another setup build is running, or the build lock could not be opened.'
     }
 
+    $installed = Join-Path $root 'external\installed\x64-windows-static-md'
+    $bundled = Join-Path $root 'external\deps\x64-windows-static-md'
+    $dependencyCheck = 'lib\SDL2-static.lib'
+    if (!(Get-Item -LiteralPath $installed -Force -ErrorAction SilentlyContinue) -and
+        (Test-Path -LiteralPath (Join-Path $bundled $dependencyCheck) -PathType Leaf)) {
+        New-Item -ItemType Directory -Force -Path (Split-Path -Parent $installed) | Out-Null
+        New-Item -ItemType Junction -Path $installed -Target $bundled | Out-Null
+    }
+    if (!(Test-Path -LiteralPath (Join-Path $installed $dependencyCheck) -PathType Leaf)) {
+        throw "Missing x64 dependencies in '$installed'. See README.md."
+    }
+
     $step = 0
     $total = $modules.Count + 2
     foreach ($module in $modules.Keys) {
@@ -81,7 +90,7 @@ try {
             Invoke-BuildStep $msbuild (@((Join-Path $root $modules[$module])) + $msbuildOptions)
         } else {
             $source = Join-Path $root 'filesystem_recon'
-            $build = Join-Path $source 'build-x64'
+            $build = Join-Path $objects 'filesystem_recon-x64'
             Invoke-BuildStep $cmake @('-S', $source, '-B', $build, '-A', 'x64')
             Invoke-BuildStep $cmake @('--build', $build, '--config', 'Release')
             Copy-Item -LiteralPath (Join-Path $build 'Release\FileSystem_Stdio.dll') -Destination $bin -Force
