@@ -53,7 +53,11 @@ Setup уже содержит игровые данные. Компилятор 
 
 ## Конфиг автора
 
-Хотите поиграть с моими настройками? В релизе есть два отдельных конфига:
+Хотите поиграть с моими настройками? [Скачайте комплект из четырёх файлов для OpenClient x64](https://github.com/V3tR1l1oN/CS-OpenClient-1.6/releases/download/v1.6.0/openclient-author-configs-x64.zip). Это обновлённая версия моего исходного набора: основной `userconfig.cfg`, два переключателя цвета прицела (`rc.cfg` и `wc.cfg`) и инструкция в Word.
+
+Распакуйте три `.cfg` в `cstrike/` и выполните `exec userconfig.cfg`. Белый прицел включится по умолчанию. Команды `crosshair_red` и `crosshair_white` меняют цвет прицела во время игры.
+
+В релизе также доступны два отдельных пресета:
 
 - [**OpenClient Author**](https://github.com/V3tR1l1oN/CS-OpenClient-1.6/releases/download/v1.6.0/openclient-author.cfg) — компактный светлый прицел, тёмный радар с контрастными метками, настроенные чат и консоль.
 - [**OpenClient Classic**](https://github.com/V3tR1l1oN/CS-OpenClient-1.6/releases/download/v1.6.0/openclient-classic.cfg) — вариант на основе моего старого `userconfig.cfg`: крупный белый прицел, радар без сектора обзора и привычные настройки ввода.
